@@ -1,0 +1,6 @@
+{
+  "name": "Smart Inventory Management System",
+  "description": "High-fidelity modern dashboard for real-time stock tracking, automated billing, smart forecasting, warehouse mapping, and user role management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

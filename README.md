@@ -22,7 +22,7 @@ This application is built with a lightweight, highly decoupled architectural lay
               ┌──────────── Rendering Engine ────────────┐
               │  - React 19 (Functional Components)      │
               │  - Tailwind CSS v4 (Global Aesthetics)   │
-              │  - Motion for React (Dynamic Physics)     │
+              │  - Motion for React (Dynamic Physics)    │
               │  - Lucide React Icons (Unified Visuals)  │
               └────────────┬──────────────────┬──────────┘
                            │                  │
@@ -34,6 +34,25 @@ This application is built with a lightweight, highly decoupled architectural lay
               │  - Audit log hook   │   │    synchronization  │
               └─────────────────────┘   └─────────────────────┘
 ```
+
+### 🏗️ Core System Components
+
+The application follows a strictly decoupled, modular design pattern:
+
+*   **`App.tsx` (Main Controller)**: The central state manager and router. It maintains the core application state (Products, Transactions, Users, Logs) using React hooks and orchestrates data flow to feature-specific sub-components.
+*   **`mockData.ts` (Data Layer)**: Serves as the persistence bridge, implementing local storage synchronization (`getStoredData`, `saveStoredData`) to simulate a persistent backend database seamlessly.
+*   **Feature Modules (`src/components/`)**:
+    *   **`Dashboard.tsx`**: Telemetry hub for KPIs and interactive SVG-based trend visualizations.
+    *   **`BillingModule.tsx`**: A standalone POS terminal managing its own ephemeral cart state before committing transactions to the central store.
+    *   **`AIFeatures.tsx`**: Implements predictive heuristic algorithms and a conversational sandbox for stock forecasting based on simulated seasonal coefficients.
+
+### 🔄 Data Flow & State Management
+
+1.  **Centralized Truth**: All master data resides in `App.tsx` state variables.
+2.  **Downward Propagation**: State is passed down as props to specific modules (e.g., `products` to `InventoryManagement`).
+3.  **Upward Mutation**: Modules invoke callback functions (e.g., `handleCompleteSale`, `handleStockAdjustment`) passed from `App.tsx` to request state mutations.
+4.  **Automatic Persistence**: Any mutation immediately triggers `updateDataState()`, which updates React state and writes the serialized payload directly to `localStorage`.
+5.  **Audit Trail**: Significant mutations automatically generate a timestamped `ActivityLog` entry.
 
 ### 🛠️ Frontend Technologies
 * **React 19**: Powered by custom state synchronization wrappers, virtualized lifecycle hook callbacks, and stable `useEffect` pipelines.

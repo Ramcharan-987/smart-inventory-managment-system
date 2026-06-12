@@ -1,0 +1,44 @@
+SMART INVENTORY MANAGEMENT SYSTEM - PROJECT SUMMARY
+
+1. OVERVIEW
+A professional-grade, offline-first React application designed for enterprise inventory management. It features real-time stock tracking, POS (Point of Sale) automated billing, interactive warehouse zone mapping, supplier management, and an integrated predictive AI Assistant for stock forecasting.
+
+2. TECHNOLOGY STACK
+- Frontend Core: React 19 (Functional Components, Hooks)
+- UI/Styling: Tailwind CSS v4, Lucide React (Icons), Motion for React (Animations)
+- Build Tool: Vite 6
+- Language: TypeScript 5.8
+- Data Persistence: Local Storage Vault API (simulated backend in mockData.ts)
+- Fonts: Inter, Playfair Display, JetBrains Mono
+
+3. SYSTEM ARCHITECTURE
+The application follows a modular, decoupled architecture:
+
+- App.tsx (Main Controller): Acts as the central state manager and router. It handles user authentication, session state, and synchronizes all application data (Products, Suppliers, Transactions, Logs, Users) with LocalStorage.
+- mockData.ts (Data Layer): Provides initial mock schemas and handles LocalStorage synchronization (getStoredData, saveStoredData) to simulate a persistent database.
+- types.ts (Type Definitions): Defines strict TypeScript interfaces for all domain entities.
+
+4. CORE MODULES (src/components)
+- Dashboard.tsx: Central telemetry hub displaying KPIs (Total Products, In-Stock Volume, Low Stock Alerts, Aggregated Sales) and interactive SVG sales trend charts.
+- ProductManagement.tsx: CRUD operations for catalog items with automatic QR code generation for SKUs.
+- InventoryManagement.tsx: Spatial warehouse zone control and manual stock-in/stock-out adjustments with mandatory logging.
+- BillingModule.tsx: A fully-featured POS terminal with cart management, tax/discount calculation, payment method selection, and thermal receipt generation.
+- SupplierManagement.tsx: Vendor directory and contact management linked to product SKUs.
+- ReportsAnalytics.tsx: Financial ledger tracking total asset valuation and historical checkout cash-flows.
+- AIFeatures.tsx: A predictive intelligence module that provides smart restock suggestions based on simulated seasonal coefficients (Baseline, Peak, Winter, Promo) and includes a conversational AI sandbox for dataset querying.
+- UserManagement.tsx: Role-based access control (Admin vs. Staff) and activity audit logging.
+- Login.tsx: Secure portal credential controller with preset roles.
+
+5. DATA FLOW & STATE MANAGEMENT
+- Centralized State: All domain data (products, transactions, etc.) is held in `App.tsx` using `useState`.
+- Persistence: `updateDataState` in `App.tsx` merges new data and immediately writes it to `localStorage` via `mockData.ts`.
+- Audit Logging: Every significant mutation (Stock In/Out, Sale, Product Update) automatically generates a timestamped `ActivityLog` entry.
+
+6. AUTHENTICATION & ROLES
+- Admin: Full system access, user creation, password resets, audits.
+- Staff: Restricted access (Catalog browsing, stock adjustments, billing terminal).
+
+7. DEPLOYMENT & RUNTIME
+- Designed for continuous offline operations.
+- Hot-reloading development via Vite (`npm run dev`).
+- Optimized static builds (`npm run build`).
